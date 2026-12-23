@@ -7,7 +7,7 @@ const f=document.getElementById('f'),e=document.getElementById('e');let datos;
 if('serviceWorker'in navigator){const w=navigator.serviceWorker;window.__habia=!!w.controller;w.addEventListener('controllerchange',()=>{if(window.__habia)window.__nueva=true},{once:true});w.register('sw.js').catch(()=>{})}
 const deB=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),aB=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const abrir=async bruta=>{const k=await crypto.subtle.importKey('raw',bruta,'AES-GCM',false,['decrypt']);const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:datos.slice(16,28)},k,datos.slice(28));const h=new TextDecoder().decode(t);document.open();document.write(h);document.close()};
-try{const r=await fetch('app.9f9cb1e5c348.bin');if(!r.ok)throw 0;datos=new Uint8Array(await r.arrayBuffer())}catch{f.hidden=false;e.textContent='No hay conexión. Ábrela una vez con cobertura.';return}
+try{const r=await fetch('app.49766efba219.bin');if(!r.ok)throw 0;datos=new Uint8Array(await r.arrayBuffer())}catch{f.hidden=false;e.textContent='No hay conexión. Ábrela una vez con cobertura.';return}
 const g=localStorage.getItem('puestos-llave');if(g){try{return await abrir(deB(g))}catch{localStorage.removeItem('puestos-llave')}}
 f.hidden=false;document.getElementById('c').focus();
 f.onsubmit=async ev=>{ev.preventDefault();e.textContent='Abriendo…';try{const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('c').value.trim()),'PBKDF2',false,['deriveBits']);const l=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:datos.slice(0,16),iterations:600000},b,256);localStorage.setItem('puestos-llave',aB(l));await abrir(l)}catch{localStorage.removeItem('puestos-llave');e.textContent='La clave no es correcta.'}}
