@@ -1,7 +1,7 @@
 // Guarda la aplicación para abrirla sin cobertura. El mapa y el relieve van en IndexedDB.
-const V = 'puestos-e05182e77e73';
-const FICHEROS = ['./','index.html','app.dd4734ec89bd.bin','manifest.webmanifest','icons/icono-192.png','icons/icono-512.png'];
-const PIEZA = 'app.dd4734ec89bd.bin';
+const V = 'puestos-9f0db18facb6';
+const FICHEROS = ['./','index.html','app.f01cdafb4e31.bin','manifest.webmanifest','icons/icono-192.png','icons/icono-512.png'];
+const PIEZA = 'app.f01cdafb4e31.bin';
 self.addEventListener('install', (e) => e.waitUntil((async () => {
   const c = await caches.open(V);
   await c.addAll(FICHEROS.map((f) => new Request(f, { cache: 'reload' })));
